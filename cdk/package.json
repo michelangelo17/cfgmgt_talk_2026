@@ -1,0 +1,24 @@
+{
+  "name": "bedrock-agent-cdk",
+  "version": "1.0.0",
+  "description": "Bedrock Agent defined in AWS CDK (TypeScript) for IaC comparison",
+  "main": "lib/index.js",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "cdk": "cdk",
+    "synth": "cdk synth",
+    "deploy": "cdk deploy",
+    "destroy": "cdk destroy"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.10",
+    "aws-cdk": "^2.1102.0",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "^2.235.1",
+    "constructs": "^10.0.0",
+    "source-map-support": "^0.5.21"
+  }
+}

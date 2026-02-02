@@ -1,0 +1,21 @@
+{
+  "name": "search_documents",
+  "description": "Search through documents in the S3 bucket to find relevant information for answering user questions. Returns matching document excerpts.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "type": "string",
+        "description": "The search query to find relevant documents. Use keywords and phrases related to the user's question."
+      },
+      "max_results": {
+        "type": "integer",
+        "description": "Maximum number of document excerpts to return. Default is 5.",
+        "default": 5,
+        "minimum": 1,
+        "maximum": 20
+      }
+    },
+    "required": ["query"]
+  }
+}

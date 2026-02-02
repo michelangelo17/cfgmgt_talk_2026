@@ -1,0 +1,8 @@
+[project]
+name = "cfgmgt-talk-2026"
+version = "0.1.0"
+description = "Bedrock Agent comparison: OpenTofu vs AWS CDK"
+requires-python = ">=3.11"
+dependencies = [
+    "boto3>=1.35.0",
+]
