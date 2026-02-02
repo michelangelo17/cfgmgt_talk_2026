@@ -29,11 +29,6 @@ This project implements a cross-tool handoff pattern using cloud-native services
 │
 ├── cdk/                    # Agent + Lambda (reads SSM)
 │
-├── docs/
-│   ├── COMPARISON.md       # Detailed side-by-side analysis
-│   ├── TALK_SCRIPT.md      # Speaker notes (~15 min)
-│   └── SLIDES.md           # Slide deck outline
-│
 └── scripts/
     ├── deploy-all.sh       # Deploy everything
     ├── test-agents.sh      # Test both agents
