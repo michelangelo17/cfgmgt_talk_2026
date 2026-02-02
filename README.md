@@ -5,6 +5,7 @@ A project demonstrating Infrastructure as Code (IaC) patterns for Amazon Bedrock
 ## Hybrid Integration Pattern
 
 This project implements a cross-tool handoff pattern using cloud-native services:
+
 - **SSM Parameter Store**: Bridges the gap between the platform layer (OpenTofu) and the agent layer (CDK).
 - **Terraform Remote State**: Manages dependencies between modular OpenTofu layers.
 - **Shared Lambda Logic**: Both agent implementations share common tool logic located in `shared/lambda/`.
@@ -76,27 +77,22 @@ OpenTofu Platform              OpenTofu Agent              CDK Agent
 
 ## Key Comparison Points
 
-| Aspect | OpenTofu | CDK |
-|--------|----------|-----|
-| Cross-project refs | `terraform_remote_state` | SSM Parameter Store |
-| Tool schema | Dynamic blocks (DRY) | TypeScript loop (DRY) |
-| Lambda permission | `aws_lambda_permission` resource | `addPermission()` one-liner |
-| Agent preparation | `null_resource` provisioner | `autoPrepare: true` |
-| Type safety | Apply-time validation | Compile-time validation |
-
-See [docs/COMPARISON.md](docs/COMPARISON.md) for detailed analysis.
-
-## Talk Materials
-
-- **[docs/TALK_SCRIPT.md](docs/TALK_SCRIPT.md)** - Full speaker notes (~15 min)
-- **[docs/SLIDES.md](docs/SLIDES.md)** - Slide deck outline
+| Aspect             | OpenTofu                         | CDK                         |
+| ------------------ | -------------------------------- | --------------------------- |
+| Cross-project refs | `terraform_remote_state`         | SSM Parameter Store         |
+| Tool schema        | Dynamic blocks (DRY)             | TypeScript loop (DRY)       |
+| Lambda permission  | `aws_lambda_permission` resource | `addPermission()` one-liner |
+| Agent preparation  | `null_resource` provisioner      | `autoPrepare: true`         |
+| Type safety        | Apply-time validation            | Compile-time validation     |
 
 ## Technical Considerations
 
 ### Inference Profiles
+
 Uses Claude Sonnet 4 via regional inference profiles. Ensure model access is enabled in your AWS account for the target region.
 
 ### Design Constraints
+
 - **Regional Deployment**: Currently configured for `us-east-1` (US East).
 - **Resource Dependencies**: When tearing down the environment, the CDK stack should be destroyed before the OpenTofu platform layer to avoid orphaned resources.
 - **Versioning**: Deploys to the `DRAFT` agent version; numeric alias versioning is currently handled as a manual step.
@@ -105,18 +101,21 @@ Uses Claude Sonnet 4 via regional inference profiles. Ensure model access is ena
 ## Why Both Tools?
 
 ### OpenTofu Excels At:
+
 - Stable platform infrastructure (S3, IAM)
 - `terraform_remote_state` for cross-project refs
 - `moved` blocks for safe state migration
 - `null_resource` for custom automation
 
 ### CDK Excels At:
+
 - Complex configurations (agents, Lambda wiring)
 - Type-safe schema definitions
 - SSM Parameter Store lookups
 - `addPermission()` for resource policies
 
 ### Together:
+
 - OpenTofu: platform layer (S3, IAM, SSM)
 - CDK: application layer (agents, Lambda)
 - Shared Lambda code (`shared/lambda/`)
